@@ -81,3 +81,11 @@
   <div class="head reveal"><div class="eyebrow">Celebration planner</div><h2>Plan every <em>detail</em></h2><p>Weddings, birthdays, showers or company parties — set up your event and everything below adapts. It all saves automatically in this browser.</p></div>
   <div class="planner">
     <div class="eventtitle reveal" id="eventTitle">Your Celebration</div>
+    <div class="profile reveal">
+      <label>Event type<select class="field" id="pType"></select></label>
+      <label>Name(s)<input class="field" id="pNames" placeholder="e.g. Amara & Dev"></label>
+      <label>Date<input class="field" type="date" id="pDate"></label>
+      <label>Guests<input class="field" type="number" id="pGuests" min="1" value="80"></label>
+      <label>Total budget ($)<input class="field" type="number" id="pBudget" min="0" step="100" value="10000"></label>
+    </div>
+    <div class="ptabs reveal" id="ptabs">

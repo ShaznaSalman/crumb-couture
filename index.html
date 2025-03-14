@@ -89,3 +89,12 @@
       <label>Total budget ($)<input class="field" type="number" id="pBudget" min="0" step="100" value="10000"></label>
     </div>
     <div class="ptabs reveal" id="ptabs">
+      <button data-p="count" class="on">⏳ Countdown</button><button data-p="budget">💰 Budget</button><button data-p="tasks">✅ Checklist</button><button data-p="dessert">🧁 Dessert calculator</button><button data-p="mood">🎨 Mood board</button>
+    </div>
+    <div class="ppanel on" id="pp-count">
+      <div class="countdown" id="countdown"></div>
+      <p style="text-align:center;color:var(--muted);margin-top:24px" id="cdNote"></p>
+    </div>
+    <div class="ppanel" id="pp-budget">
+      <div class="budget">
+        <div class="donut" id="donut"><div><small>TOTAL BUDGET</small><b id="dTotal">$0</b><small id="dPer"></small></div></div>

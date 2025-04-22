@@ -135,3 +135,11 @@
   <div class="head reveal"><div class="eyebrow">Request a quote</div><h2>Let’s make it <em>real</em></h2><p>Select the saved designs you’d like priced, add your details and we’ll prepare your request.</p></div>
   <div class="quote">
     <div class="reveal"><h3 style="font-family:var(--serif);margin-bottom:14px">Your saved designs</h3><div class="saved" id="saved"></div></div>
+    <form class="form reveal" id="qform">
+      <label>Your name<input class="field" name="name" required></label>
+      <label>Email<input class="field" type="email" name="email" required></label>
+      <label>Phone<input class="field" name="phone"></label>
+      <label>Event date<input class="field" type="date" name="date" id="qDate"></label>
+      <label>Event type<select class="field" name="type" id="qType"></select></label>
+      <label>Guests<input class="field" type="number" name="guests" id="qGuests"></label>
+      <label class="full">Delivery<select class="field" name="delivery"><option>Delivery & set-up at venue</option><option>Pick-up from the studio</option></select></label>

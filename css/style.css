@@ -2,3 +2,12 @@
   --cream:#fff8f3;--blush:#f7c9d2;--rose:#d9718b;--rose-d:#b84f6b;--gold:#c9a35c;--gold-l:#ecd49b;
   --choc:#3b2420;--ink:#3b2a2e;--muted:#9a8589;--line:#f0dfd9;--card:#ffffff;--theme:#d9718b;
   --serif:"Playfair Display",Georgia,serif;--script:"Great Vibes","Brush Script MT",cursive;--sans:Poppins,"Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
+input,select,textarea{font:inherit;color:inherit}
+::selection{background:var(--blush)}
+/* progress + cursor */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--rose),var(--gold));z-index:1000}

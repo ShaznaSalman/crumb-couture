@@ -11,3 +11,7 @@ input,select,textarea{font:inherit;color:inherit}
 ::selection{background:var(--blush)}
 /* progress + cursor */
 #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--rose),var(--gold));z-index:1000}
+.cursor{position:fixed;top:0;left:0;width:34px;height:34px;border:1.5px solid var(--rose);border-radius:50%;pointer-events:none;z-index:999;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s,border-color .25s;mix-blend-mode:multiply}
+.cursor.big{width:64px;height:64px;background:#d9718b22;border-color:var(--gold)}
+.spark{position:fixed;pointer-events:none;z-index:998;font-size:12px;color:var(--gold);animation:spark .9s forwards}
+@keyframes spark{to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2) rotate(180deg)}}

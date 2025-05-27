@@ -15,3 +15,11 @@ input,select,textarea{font:inherit;color:inherit}
 .cursor.big{width:64px;height:64px;background:#d9718b22;border-color:var(--gold)}
 .spark{position:fixed;pointer-events:none;z-index:998;font-size:12px;color:var(--gold);animation:spark .9s forwards}
 @keyframes spark{to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2) rotate(180deg)}}
+@media (pointer:coarse){.cursor{display:none}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:997}
+/* nav */
+nav.top{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;gap:34px;padding:22px 56px;transition:.35s}
+nav.top.scrolled{padding:12px 56px;background:#fff8f3d9;backdrop-filter:blur(14px);box-shadow:0 4px 30px #b84f6b14}
+.brand{font-family:var(--script);font-size:2.1rem;color:var(--rose-d);line-height:1}
+.brand span{color:var(--gold)}
+.links{display:flex;gap:28px;margin-left:auto}

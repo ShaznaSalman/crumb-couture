@@ -23,3 +23,8 @@ nav.top.scrolled{padding:12px 56px;background:#fff8f3d9;backdrop-filter:blur(14p
 .brand{font-family:var(--script);font-size:2.1rem;color:var(--rose-d);line-height:1}
 .brand span{color:var(--gold)}
 .links{display:flex;gap:28px;margin-left:auto}
+.links a{text-decoration:none;color:var(--ink);font-size:.92rem;position:relative;padding:4px 0}
+.links a::after{content:"";position:absolute;left:0;bottom:-2px;height:1.5px;width:0;background:var(--rose);transition:.3s}
+.links a:hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:40px;font-weight:500;font-size:.95rem;transition:transform .2s,box-shadow .3s,background .3s;position:relative;overflow:hidden;text-decoration:none}
+.btn.primary{background:linear-gradient(135deg,var(--rose),var(--rose-d));color:#fff;box-shadow:0 10px 26px #b84f6b44}

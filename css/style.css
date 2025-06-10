@@ -53,3 +53,9 @@ nav.top.scrolled{padding:12px 56px;background:#fff8f3d9;backdrop-filter:blur(14p
 .hero p.lead{font-size:1.08rem;color:#6d5a5e;max-width:520px;line-height:1.7;margin-bottom:34px}
 .hero-cta{display:flex;gap:16px;flex-wrap:wrap}
 .facts{display:flex;gap:40px;margin-top:46px}
+.facts b{font-family:var(--serif);font-size:2rem;display:block;color:var(--rose-d)}
+.facts span{font-size:.8rem;color:var(--muted);letter-spacing:1px}
+.hero-cake{position:relative;z-index:2;display:flex;justify-content:center}
+.hero-cake .halo{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;border:1.5px dashed var(--gold-l);animation:spin 40s linear infinite;top:6%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-cake svg{width:min(500px,90%);filter:drop-shadow(0 30px 40px #b84f6b33);animation:float 6s ease-in-out infinite}

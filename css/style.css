@@ -59,3 +59,7 @@ nav.top.scrolled{padding:12px 56px;background:#fff8f3d9;backdrop-filter:blur(14p
 .hero-cake .halo{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;border:1.5px dashed var(--gold-l);animation:spin 40s linear infinite;top:6%}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hero-cake svg{width:min(500px,90%);filter:drop-shadow(0 30px 40px #b84f6b33);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-16px)}}
+.scrolldown{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;font-size:.75rem;letter-spacing:3px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:8px}
+.scrolldown i{width:1.5px;height:40px;background:linear-gradient(var(--rose),transparent);animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}

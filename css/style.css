@@ -71,3 +71,10 @@ nav.top.scrolled{padding:12px 56px;background:#fff8f3d9;backdrop-filter:blur(14p
 section.sec{padding:110px 56px;position:relative}
 .head{text-align:center;max-width:680px;margin:0 auto 54px}
 .head h2{font-family:var(--serif);font-size:clamp(2.2rem,3.6vw,3.2rem);margin:12px 0}
+.head h2 em{font-family:var(--script);font-style:normal;color:var(--rose);font-size:1.25em;font-weight:400}
+.head p{color:var(--muted);line-height:1.7}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+/* collections */
+.filters{display:flex;justify-content:center;gap:10px;margin-bottom:40px;flex-wrap:wrap}
+.filters button{padding:10px 24px;border-radius:40px;border:1.5px solid var(--line);background:#fff;transition:.3s;font-size:.9rem}

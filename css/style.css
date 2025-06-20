@@ -63,3 +63,11 @@ nav.top.scrolled{padding:12px 56px;background:#fff8f3d9;backdrop-filter:blur(14p
 .scrolldown{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;font-size:.75rem;letter-spacing:3px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:8px}
 .scrolldown i{width:1.5px;height:40px;background:linear-gradient(var(--rose),transparent);animation:drip 1.8s infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* marquee */
+.marquee{background:var(--choc);color:var(--gold-l);overflow:hidden;padding:18px 0;transform:rotate(-1.2deg);margin:0 -20px}
+.marquee div{display:flex;gap:50px;width:max-content;animation:mq 30s linear infinite;font-family:var(--serif);font-size:1.4rem;font-style:italic}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+section.sec{padding:110px 56px;position:relative}
+.head{text-align:center;max-width:680px;margin:0 auto 54px}
+.head h2{font-family:var(--serif);font-size:clamp(2.2rem,3.6vw,3.2rem);margin:12px 0}

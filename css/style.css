@@ -78,3 +78,9 @@ section.sec{padding:110px 56px;position:relative}
 /* collections */
 .filters{display:flex;justify-content:center;gap:10px;margin-bottom:40px;flex-wrap:wrap}
 .filters button{padding:10px 24px;border-radius:40px;border:1.5px solid var(--line);background:#fff;transition:.3s;font-size:.9rem}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:28px;max-width:1300px;margin:0 auto}
+.item{perspective:900px}
+.item .inner{background:var(--card);border-radius:26px;overflow:hidden;box-shadow:0 14px 40px #b84f6b14;transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s;position:relative}
+.item:hover .inner{box-shadow:0 26px 60px #b84f6b2e}
+.item .glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),#ffffff88,transparent 55%);opacity:0;transition:opacity .3s;z-index:3}

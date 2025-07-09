@@ -89,3 +89,12 @@ section.sec{padding:110px 56px;position:relative}
 .item .pic svg{height:100%;transform:translateZ(40px)}
 .item .pic .em{transform:translateZ(50px);filter:drop-shadow(0 12px 14px #0002);transition:transform .4s}
 .item:hover .pic .em{transform:translateZ(60px) scale(1.1) rotate(-6deg)}
+.item .lbl{position:absolute;top:16px;left:16px;font-size:.7rem;letter-spacing:2px;text-transform:uppercase;background:#ffffffcc;padding:5px 12px;border-radius:20px}
+.item .info{padding:20px 22px 24px}
+.item h3{font-family:var(--serif);font-size:1.3rem}
+.item p{color:var(--muted);font-size:.86rem;margin:6px 0 14px;line-height:1.55}
+.item .foot{display:flex;align-items:center;justify-content:space-between}
+.price{font-family:var(--serif);font-size:1.2rem;color:var(--rose-d)}
+.item.hide{display:none}
+/* studio */
+.studio{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;max-width:1300px;margin:0 auto;align-items:start}

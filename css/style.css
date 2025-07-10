@@ -102,3 +102,9 @@ section.sec{padding:110px 56px;position:relative}
 .stage svg{width:100%;max-height:560px}
 .stage .bg-txt{position:absolute;top:20px;left:0;right:0;font-family:var(--script);font-size:5rem;color:#d9718b14;pointer-events:none}
 .summary{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:18px;border-top:1px dashed var(--line);text-align:left;gap:12px;flex-wrap:wrap}
+.summary .big{font-family:var(--serif);font-size:2.1rem;color:var(--rose-d)}
+.summary small{color:var(--muted);display:block;font-size:.8rem}
+.controls{display:flex;flex-direction:column;gap:22px}
+.ctl h4{font-size:.78rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{padding:9px 16px;border-radius:30px;border:1.5px solid var(--line);background:#fff;font-size:.88rem;transition:.2s}

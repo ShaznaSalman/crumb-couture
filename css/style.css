@@ -153,3 +153,10 @@ section.sec{padding:110px 56px;position:relative}
 .brow input{accent-color:var(--theme)}
 .brow b{text-align:right;font-weight:500}
 .tot{margin-top:12px;font-size:.9rem;display:flex;gap:16px;align-items:center}
+.warn{color:#c0392b}.okc{color:#3c7a52}
+.tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.tgroup h4{font-family:var(--serif);font-size:1.15rem;margin-bottom:10px;color:var(--theme)}
+.task{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;font-size:.9rem;transition:.2s}
+.task:hover{background:#fdf3f5}
+.task input{accent-color:var(--theme);width:17px;height:17px}
+.task.done span{text-decoration:line-through;color:var(--muted)}

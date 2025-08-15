@@ -160,3 +160,10 @@ section.sec{padding:110px 56px;position:relative}
 .task:hover{background:#fdf3f5}
 .task input{accent-color:var(--theme);width:17px;height:17px}
 .task.done span{text-decoration:line-through;color:var(--muted)}
+.task button{margin-left:auto;opacity:0;color:var(--muted)}
+.task:hover button{opacity:1}
+.pbar{height:10px;border-radius:10px;background:#f6e6ea;overflow:hidden;margin:6px 0 26px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--theme),var(--gold));transition:width .5s}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-top:22px}
+.calc div{padding:22px;border-radius:20px;background:#fdf6f2;text-align:center}
+.calc b{display:block;font-family:var(--serif);font-size:2.2rem;color:var(--theme)}

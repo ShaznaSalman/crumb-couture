@@ -167,3 +167,12 @@ section.sec{padding:110px 56px;position:relative}
 .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-top:22px}
 .calc div{padding:22px;border-radius:20px;background:#fdf6f2;text-align:center}
 .calc b{display:block;font-family:var(--serif);font-size:2.2rem;color:var(--theme)}
+.calc span{font-size:.8rem;color:var(--muted)}
+.palettes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.pal{border-radius:22px;overflow:hidden;border:2px solid transparent;background:#fff;box-shadow:0 8px 24px #0000000d;text-align:left;transition:.25s}
+.pal:hover{transform:translateY(-4px)}
+.pal.on{border-color:var(--theme)}
+.pal .cols{display:flex;height:90px}
+.pal .cols i{flex:1}
+.pal b{display:block;padding:12px 16px 2px;font-family:var(--serif)}
+.pal small{display:block;padding:0 16px 14px;color:var(--muted);font-size:.8rem}

@@ -202,3 +202,10 @@ section.sec{padding:110px 56px;position:relative}
 .modal .box{background:#fff;border-radius:28px;padding:34px;max-width:640px;width:100%;max-height:88vh;overflow:auto;animation:fadeUp .4s}
 .modal pre{white-space:pre-wrap;font-family:var(--sans);font-size:.9rem;background:#fdf6f2;padding:18px;border-radius:16px;margin:16px 0;line-height:1.6}
 footer{background:var(--choc);color:#e8d6cf;padding:60px 56px 40px;text-align:center}
+footer .brand{color:var(--blush);font-size:2.8rem}
+footer p{color:#bfa9a2;font-size:.85rem;margin-top:10px}
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:var(--choc);color:#fff;padding:14px 26px;border-radius:40px;z-index:600;animation:tst 2.6s forwards;font-size:.92rem}
+@keyframes tst{0%{opacity:0;bottom:10px}12%,82%{opacity:1;bottom:30px}100%{opacity:0}}
+@media (max-width:980px){
+  nav.top,nav.top.scrolled{padding:14px 20px}.links{display:none}
+  .hero{grid-template-columns:1fr;padding:110px 22px 80px;text-align:center}.hero p.lead{margin:0 auto 30px}.hero-cta,.facts{justify-content:center}

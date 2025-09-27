@@ -16,3 +16,9 @@ const SIZES={1:[8],2:[10,6],3:[12,9,6],4:[14,11,8,5],5:[16,13,10,7,5]};
 const PALETTES=[
   {n:'Blush & Gold',d:'Romantic and timeless',c:['#f8dfe3','#f4b6c2','#d9718b','#e9c46a','#fffaf3']},
   {n:'Sage & Cream',d:'Soft garden botanicals',c:['#eef3e6','#b8d8c6','#7fa48f','#f3e2bd','#fffaf3']},
+  {n:'Midnight & Silver',d:'Elegant evening glamour',c:['#2f2a3a','#4b4a6b','#a9b4c8','#e6e8ee','#c0c0c0']},
+  {n:'Lavender Dream',d:'Whimsical and airy',c:['#f0e8f7','#c9b2dd','#9a7bbf','#f8dfe3','#fffaf3']},
+  {n:'Terracotta Boho',d:'Warm and earthy',c:['#f3d9c4','#d99a6c','#b5654a','#7a8b5a','#fff4e6']},
+  {n:'Ocean Breeze',d:'Fresh coastal vibes',c:['#e5f2f8','#a9c9e8','#5b8fb9','#f3e1a6','#ffffff']}
+];
+const BASE={occ:'Wedding',tiers:3,shape:'round',flavor:'vanilla',frost:'#fffaf3',finish:'smooth',deco:['flowers','pearls'],topper:'',guests:40};

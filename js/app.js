@@ -22,3 +22,6 @@ const PALETTES=[
   {n:'Ocean Breeze',d:'Fresh coastal vibes',c:['#e5f2f8','#a9c9e8','#5b8fb9','#f3e1a6','#ffffff']}
 ];
 const BASE={occ:'Wedding',tiers:3,shape:'round',flavor:'vanilla',frost:'#fffaf3',finish:'smooth',deco:['flowers','pearls'],topper:'',guests:40};
+const GALLERY=[
+  {cat:'Wedding',n:'The Grand Bloom',d:'Five tiers of ivory buttercream with a cascade of sugar roses.',p:'from $640',cake:{tiers:5,frost:'#fffaf3',finish:'smooth',deco:['flowers','pearls'],flavor:'vanilla',shape:'round',occ:'Wedding'},bg:'#fdf0ef'},
+  {cat:'Wedding',n:'Gilded Romance',d:'Blush ruffles, gold leaf and a hand-piped topper.',p:'from $520',cake:{tiers:3,frost:'#f8dfe3',finish:'ruffle',deco:['gold','pearls'],flavor:'pistachio',shape:'round',topper:'Forever',occ:'Wedding'},bg:'#fbeef0'},

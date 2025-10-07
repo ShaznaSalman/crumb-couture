@@ -25,3 +25,6 @@ const BASE={occ:'Wedding',tiers:3,shape:'round',flavor:'vanilla',frost:'#fffaf3'
 const GALLERY=[
   {cat:'Wedding',n:'The Grand Bloom',d:'Five tiers of ivory buttercream with a cascade of sugar roses.',p:'from $640',cake:{tiers:5,frost:'#fffaf3',finish:'smooth',deco:['flowers','pearls'],flavor:'vanilla',shape:'round',occ:'Wedding'},bg:'#fdf0ef'},
   {cat:'Wedding',n:'Gilded Romance',d:'Blush ruffles, gold leaf and a hand-piped topper.',p:'from $520',cake:{tiers:3,frost:'#f8dfe3',finish:'ruffle',deco:['gold','pearls'],flavor:'pistachio',shape:'round',topper:'Forever',occ:'Wedding'},bg:'#fbeef0'},
+  {cat:'Wedding',n:'Modern Midnight',d:'Square tiers in deep slate with silver pearls.',p:'from $480',cake:{tiers:3,frost:'#2f2a3a',finish:'smooth',deco:['pearls','gold'],flavor:'choc',shape:'square',occ:'Wedding'},bg:'#ecebf2'},
+  {cat:'Cakes',n:'Berry Drip Celebration',d:'Chocolate drip loaded with fresh berries.',p:'from $85',cake:{tiers:2,frost:'#f4b6c2',finish:'drip',deco:['berries'],flavor:'choc',shape:'round',occ:'Birthday'},bg:'#fdeef1'},
+  {cat:'Cakes',n:'Confetti Party',d:'Funfetti sponge, sprinkles and candles — pure joy.',p:'from $60',cake:{tiers:1,frost:'#a9c9e8',finish:'smooth',deco:['sprinkles','candles'],flavor:'funfetti',shape:'round',topper:'Happy Birthday',occ:'Birthday'},bg:'#eef5fb'},

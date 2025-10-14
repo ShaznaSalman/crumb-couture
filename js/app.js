@@ -30,3 +30,7 @@ const GALLERY=[
   {cat:'Cakes',n:'Confetti Party',d:'Funfetti sponge, sprinkles and candles — pure joy.',p:'from $60',cake:{tiers:1,frost:'#a9c9e8',finish:'smooth',deco:['sprinkles','candles'],flavor:'funfetti',shape:'round',topper:'Happy Birthday',occ:'Birthday'},bg:'#eef5fb'},
   {cat:'Cakes',n:'Rustic Garden',d:'Semi-naked carrot cake with fresh flowers.',p:'from $75',cake:{tiers:2,frost:'#fffaf3',finish:'naked',deco:['flowers','berries'],flavor:'carrot',shape:'round',occ:'Just Because'},bg:'#f3f3e9'},
   {cat:'Cakes',n:'Macaron Tower',d:'Lavender buttercream crowned with macarons.',p:'from $95',cake:{tiers:2,frost:'#c9b2dd',finish:'smooth',deco:['macarons','pearls'],flavor:'lemon',shape:'round',occ:'Baby Shower'},bg:'#f4eef9'},
+  {cat:'Bakes',n:'Signature Cupcakes',d:'Box of 12 with swirled buttercream.',p:'$36 / dozen',e:'🧁',bg:'linear-gradient(135deg,#fde2e7,#fbd0d9)'},
+  {cat:'Bakes',n:'French Macarons',d:'Gift box of 24 in your colours.',p:'$42 / box',e:'🍬',bg:'linear-gradient(135deg,#e8f3ee,#cfe6da)'},
+  {cat:'Bakes',n:'Butter Croissants',d:'Flaky, golden, baked every morning.',p:'$4 each',e:'🥐',bg:'linear-gradient(135deg,#fbecd3,#f4d6a8)'},
+  {cat:'Bakes',n:'Fudge Brownies',d:'Dense, gooey and deeply chocolatey.',p:'$24 / 9',e:'🍫',bg:'linear-gradient(135deg,#efe1da,#dcc3b7)'},

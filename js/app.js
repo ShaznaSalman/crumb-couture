@@ -34,3 +34,6 @@ const GALLERY=[
   {cat:'Bakes',n:'French Macarons',d:'Gift box of 24 in your colours.',p:'$42 / box',e:'🍬',bg:'linear-gradient(135deg,#e8f3ee,#cfe6da)'},
   {cat:'Bakes',n:'Butter Croissants',d:'Flaky, golden, baked every morning.',p:'$4 each',e:'🥐',bg:'linear-gradient(135deg,#fbecd3,#f4d6a8)'},
   {cat:'Bakes',n:'Fudge Brownies',d:'Dense, gooey and deeply chocolatey.',p:'$24 / 9',e:'🍫',bg:'linear-gradient(135deg,#efe1da,#dcc3b7)'},
+  {cat:'Bakes',n:'Cookie Platter',d:'Mixed cookies for parties and favours.',p:'$30 / 20',e:'🍪',bg:'linear-gradient(135deg,#f8eddc,#eed9b8)'},
+  {cat:'Bakes',n:'Fruit Tartlets',d:'Vanilla custard with glazed seasonal fruit.',p:'$28 / 8',e:'🥧',bg:'linear-gradient(135deg,#fff3d6,#fde3a7)'},
+  {cat:'Wedding',n:'Dessert Table',d:'A styled spread of cupcakes, macarons and treats.',p:'from $8 / guest',e:'🍰',bg:'linear-gradient(135deg,#fdeef0,#f7d7dd)'}

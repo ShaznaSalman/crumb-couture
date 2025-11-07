@@ -37,3 +37,9 @@ const GALLERY=[
   {cat:'Bakes',n:'Cookie Platter',d:'Mixed cookies for parties and favours.',p:'$30 / 20',e:'🍪',bg:'linear-gradient(135deg,#f8eddc,#eed9b8)'},
   {cat:'Bakes',n:'Fruit Tartlets',d:'Vanilla custard with glazed seasonal fruit.',p:'$28 / 8',e:'🥧',bg:'linear-gradient(135deg,#fff3d6,#fde3a7)'},
   {cat:'Wedding',n:'Dessert Table',d:'A styled spread of cupcakes, macarons and treats.',p:'from $8 / guest',e:'🍰',bg:'linear-gradient(135deg,#fdeef0,#f7d7dd)'}
+];
+const TASKS={
+  Wedding:{'12+ months':['Set the overall budget','Draft the guest list','Book the venue','Choose the wedding party'],
+    '9–6 months':['Book photographer & videographer','Choose outfit / dress','Book the caterer','Book a cake tasting 🎂','Send save-the-dates'],
+    '5–3 months':['Order the wedding cake','Book the florist','Order invitations','Book hair & makeup','Plan the honeymoon'],
+    '2–1 months':['Send invitations','Final outfit fitting','Confirm cake design & delivery','Create the seating plan','Buy the rings'],

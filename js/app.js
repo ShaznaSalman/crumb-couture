@@ -49,3 +49,8 @@ const TASKS={
     'Final week':['Buy decorations','Confirm RSVPs','Prepare party favours'],
     'Day before':['Decorate the space','Collect the cake','Charge the camera 📸']},
   _default:{'2+ months':['Set the budget','Book the venue','Make the guest list','Choose a colour theme'],
+    '1 month':['Send invitations','Order cake & desserts 🎂','Book entertainment','Plan the menu'],
+    'Final week':['Confirm RSVPs','Buy decorations','Confirm vendors'],
+    'On the day':['Set up & decorate','Collect / receive cake','Enjoy! 🎉']}
+};
+const BUDGET_CATS=[['Venue',30,'#d9718b'],['Food & drinks',25,'#e9a38f'],['Cake & desserts',8,'#c9a35c'],['Decor & flowers',10,'#b8d8c6'],['Photography',10,'#a9c9e8'],['Attire & beauty',8,'#c9b2dd'],['Entertainment',5,'#7fa48f'],['Extras',4,'#9a8589']];

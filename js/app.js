@@ -54,3 +54,12 @@ const TASKS={
     'On the day':['Set up & decorate','Collect / receive cake','Enjoy! 🎉']}
 };
 const BUDGET_CATS=[['Venue',30,'#d9718b'],['Food & drinks',25,'#e9a38f'],['Cake & desserts',8,'#c9a35c'],['Decor & flowers',10,'#b8d8c6'],['Photography',10,'#a9c9e8'],['Attire & beauty',8,'#c9b2dd'],['Entertainment',5,'#7fa48f'],['Extras',4,'#9a8589']];
+
+/* =============== STATE =============== */
+const S=Object.assign({design:{...BASE},designs:[],plan:{type:'Wedding',names:'',date:'',guests:80,budget:10000,alloc:Object.fromEntries(BUDGET_CATS.map(c=>[c[0],c[1]])),tasks:{},palette:null},sel:[]},
+  JSON.parse(localStorage.getItem('crumbCouture')||'{}'));
+const persist=()=>localStorage.setItem('crumbCouture',JSON.stringify(S));
+
+/* =============== CAKE RENDERER =============== */
+let uidN=0;
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}

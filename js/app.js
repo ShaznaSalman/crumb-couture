@@ -63,3 +63,8 @@ const persist=()=>localStorage.setItem('crumbCouture',JSON.stringify(S));
 /* =============== CAKE RENDERER =============== */
 let uidN=0;
 function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function mix(a,b,t){const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const A=p(a),B=p(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')}
+const lum=h=>{const[r,g,b]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));return(.299*r+.587*g+.114*b)/255};
+function flower(x,y,s,col){
+  let o=`<g transform="translate(${x} ${y}) scale(${s})">`;
+  o+=`<ellipse cx="-13" cy="6" rx="10" ry="4.5" fill="#7fa48f" transform="rotate(-25 -13 6)"/><ellipse cx="13" cy="7" rx="10" ry="4.5" fill="#6c9580" transform="rotate(25 13 7)"/>`;

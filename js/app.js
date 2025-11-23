@@ -68,3 +68,9 @@ const lum=h=>{const[r,g,b]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));return(.2
 function flower(x,y,s,col){
   let o=`<g transform="translate(${x} ${y}) scale(${s})">`;
   o+=`<ellipse cx="-13" cy="6" rx="10" ry="4.5" fill="#7fa48f" transform="rotate(-25 -13 6)"/><ellipse cx="13" cy="7" rx="10" ry="4.5" fill="#6c9580" transform="rotate(25 13 7)"/>`;
+  for(let i=0;i<5;i++){const a=i*72*Math.PI/180;o+=`<circle cx="${Math.cos(a)*6.5}" cy="${Math.sin(a)*6.5}" r="6.8" fill="${col}" stroke="${mix(col,'#000000',.08)}" stroke-width=".6"/>`}
+  return o+`<circle r="4.2" fill="#f3c969"/><circle r="1.8" cx="-1" cy="-1" fill="#fff3c4"/></g>`;
+}
+function cakeSVG(st,anim=false){
+  const id='c'+(++uidN),r=rng(11),n=st.tiers,sizes=SIZES[n],h=n<=2?92:n===3?80:n===4?66:56;
+  const fl=FLAVORS[st.flavor]||FLAVORS.vanilla,fc=st.frost,light=mix(fc,'#ffffff',.35),deco=new Set(st.deco||[]),cx=200,sq=st.shape==='square';

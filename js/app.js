@@ -74,3 +74,6 @@ function flower(x,y,s,col){
 function cakeSVG(st,anim=false){
   const id='c'+(++uidN),r=rng(11),n=st.tiers,sizes=SIZES[n],h=n<=2?92:n===3?80:n===4?66:56;
   const fl=FLAVORS[st.flavor]||FLAVORS.vanilla,fc=st.frost,light=mix(fc,'#ffffff',.35),deco=new Set(st.deco||[]),cx=200,sq=st.shape==='square';
+  const petal=lum(fc)>.8?'#f4a6b7':'#fffaf3',choc='#4a2a1c';
+  let s=`<defs><linearGradient id="${id}s" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".3" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".26"/></linearGradient>
+    <linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c1"/><stop offset=".5" stop-color="#d4a94f"/><stop offset="1" stop-color="#a77b2c"/></linearGradient></defs>`;

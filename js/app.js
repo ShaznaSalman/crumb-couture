@@ -77,3 +77,9 @@ function cakeSVG(st,anim=false){
   const petal=lum(fc)>.8?'#f4a6b7':'#fffaf3',choc='#4a2a1c';
   let s=`<defs><linearGradient id="${id}s" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".3" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".26"/></linearGradient>
     <linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c1"/><stop offset=".5" stop-color="#d4a94f"/><stop offset="1" stop-color="#a77b2c"/></linearGradient></defs>`;
+  // stand
+  s+=`<path d="M170 392 L160 420 L240 420 L230 392Z" fill="#e8d9cc"/><ellipse cx="200" cy="420" rx="52" ry="7" fill="#dccbbd"/>
+      <ellipse cx="200" cy="388" rx="178" ry="17" fill="#e9ddd2"/><ellipse cx="200" cy="384" rx="178" ry="17" fill="#f7efe8"/>`;
+  let yb=380,top=null;
+  for(let i=0;i<n;i++){
+    const w=sizes[i]*20,rx=w/2,ry=sq?Math.max(6,rx*.1):Math.max(6,rx*.13),yt=yb-h,L=cx-rx,R=cx+rx;

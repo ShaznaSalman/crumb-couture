@@ -83,3 +83,10 @@ function cakeSVG(st,anim=false){
   let yb=380,top=null;
   for(let i=0;i<n;i++){
     const w=sizes[i]*20,rx=w/2,ry=sq?Math.max(6,rx*.1):Math.max(6,rx*.13),yt=yb-h,L=cx-rx,R=cx+rx;
+    const edge=(x,y)=>sq?y:y+ry*Math.sqrt(Math.max(0,1-((x-cx)/rx)**2));
+    const body=sq?`M${L} ${yt}L${L} ${yb}L${R} ${yb}L${R} ${yt}Z`:`M${L} ${yt}L${L} ${yb}A${rx} ${ry} 0 0 0 ${R} ${yb}L${R} ${yt}Z`;
+    let g=`<g class="${anim?'drop':''}" style="animation-delay:${(n-1-i)*.1}s">`;
+    g+=`<path d="${body}" fill="${st.finish==='naked'?fl.c:fc}"/>`;
+    if(st.finish==='naked'){
+      g+=`<path d="${body}" fill="${fc}" opacity=".38"/>`;
+      [1,2].forEach(k=>{const y=yt+h*k/3;g+=sq?`<line x1="${L}" x2="${R}" y1="${y}" y2="${y}" stroke="${fc}" stroke-width="6"/>`:`<path d="M${L} ${y}A${rx} ${ry} 0 0 0 ${R} ${y}" stroke="${fc}" stroke-width="6" fill="none"/>`});

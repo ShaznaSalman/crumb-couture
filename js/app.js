@@ -90,3 +90,10 @@ function cakeSVG(st,anim=false){
     if(st.finish==='naked'){
       g+=`<path d="${body}" fill="${fc}" opacity=".38"/>`;
       [1,2].forEach(k=>{const y=yt+h*k/3;g+=sq?`<line x1="${L}" x2="${R}" y1="${y}" y2="${y}" stroke="${fc}" stroke-width="6"/>`:`<path d="M${L} ${y}A${rx} ${ry} 0 0 0 ${R} ${y}" stroke="${fc}" stroke-width="6" fill="none"/>`});
+    }
+    if(st.finish==='ruffle'){
+      for(let k=0;k<3;k++){const y=yt+h*(k+.62)/3;let d='';for(let x=L+2;x<R-2;x+=14){const ye=edge(x,y)-(sq?0:ry);d+=`M${x} ${ye}q7 ${10} 14 0`}g+=`<path d="${d}" stroke="${light}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`}
+    }
+    g+=`<path d="${body}" fill="url(#${id}s)"/>`;
+    // top
+    g+=sq?`<polygon points="${L},${yt} ${R},${yt} ${R-ry*1.2},${yt-ry*1.4} ${L+ry*1.2},${yt-ry*1.4}" fill="${st.finish==='naked'?fc:light}"/>`

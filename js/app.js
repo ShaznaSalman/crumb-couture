@@ -97,3 +97,9 @@ function cakeSVG(st,anim=false){
     g+=`<path d="${body}" fill="url(#${id}s)"/>`;
     // top
     g+=sq?`<polygon points="${L},${yt} ${R},${yt} ${R-ry*1.2},${yt-ry*1.4} ${L+ry*1.2},${yt-ry*1.4}" fill="${st.finish==='naked'?fc:light}"/>`
+         :`<ellipse cx="${cx}" cy="${yt}" rx="${rx}" ry="${ry}" fill="${st.finish==='naked'?fc:light}"/>`;
+    if(st.finish==='drip'){
+      let d=sq?`M${L} ${yt-ry*1.4}L${L} ${yt}`:`M${L} ${yt}`;
+      for(let x=L;x<R-4;x+=16){const len=6+r()*h*.42,x2=Math.min(x+16,R);d+=`L${x+3} ${edge(x+3,yt)+len}a5 5 0 0 0 10 0L${x2} ${edge(x2,yt)}`}
+      d+=sq?`L${R} ${yt}L${R} ${yt-ry*1.4}Z`:`L${R} ${yt}A${rx} ${ry} 0 0 0 ${L} ${yt}Z`;
+      g+=`<path d="${d}" fill="${choc}"/><ellipse cx="${cx-rx*.35}" cy="${yt-ry*.2}" rx="${rx*.25}" ry="${ry*.3}" fill="#fff" opacity=".18"/>`;

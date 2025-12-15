@@ -103,3 +103,7 @@ function cakeSVG(st,anim=false){
       for(let x=L;x<R-4;x+=16){const len=6+r()*h*.42,x2=Math.min(x+16,R);d+=`L${x+3} ${edge(x+3,yt)+len}a5 5 0 0 0 10 0L${x2} ${edge(x2,yt)}`}
       d+=sq?`L${R} ${yt}L${R} ${yt-ry*1.4}Z`:`L${R} ${yt}A${rx} ${ry} 0 0 0 ${L} ${yt}Z`;
       g+=`<path d="${d}" fill="${choc}"/><ellipse cx="${cx-rx*.35}" cy="${yt-ry*.2}" rx="${rx*.25}" ry="${ry*.3}" fill="#fff" opacity=".18"/>`;
+    }
+    if(deco.has('sprinkles')){const cols=['#f25f8b','#ffd166','#06d6a0','#4cc9f0','#9b5de5','#fff'];
+      for(let k=0;k<w/5;k++){const x=L+8+r()*(w-16),y=yt+ry+8+r()*(h-ry-12);g+=`<rect x="${x}" y="${y}" width="7" height="2.6" rx="1.3" fill="${cols[k%6]}" transform="rotate(${r()*180} ${x} ${y})"/>`}}
+    if(deco.has('gold')){for(let k=0;k<4;k++){const x=L+12+r()*w*.45,y=yt+ry+10+r()*(h-ry-24);g+=`<polygon points="${x},${y} ${x+9+r()*8},${y+3} ${x+12},${y+12+r()*6} ${x+2},${y+10}" fill="url(#${id}g)" opacity=".95"/>`}}

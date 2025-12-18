@@ -107,3 +107,6 @@ function cakeSVG(st,anim=false){
     if(deco.has('sprinkles')){const cols=['#f25f8b','#ffd166','#06d6a0','#4cc9f0','#9b5de5','#fff'];
       for(let k=0;k<w/5;k++){const x=L+8+r()*(w-16),y=yt+ry+8+r()*(h-ry-12);g+=`<rect x="${x}" y="${y}" width="7" height="2.6" rx="1.3" fill="${cols[k%6]}" transform="rotate(${r()*180} ${x} ${y})"/>`}}
     if(deco.has('gold')){for(let k=0;k<4;k++){const x=L+12+r()*w*.45,y=yt+ry+10+r()*(h-ry-24);g+=`<polygon points="${x},${y} ${x+9+r()*8},${y+3} ${x+12},${y+12+r()*6} ${x+2},${y+10}" fill="url(#${id}g)" opacity=".95"/>`}}
+    if(deco.has('pearls')){for(let x=L+6;x<=R-6;x+=11)g+=`<circle cx="${x}" cy="${edge(x,yb)-4}" r="4.3" fill="#fffdf8" stroke="#e0d4c4" stroke-width=".8"/><circle cx="${x-1.3}" cy="${edge(x,yb)-5.5}" r="1.3" fill="#fff"/>`}
+    if(deco.has('flowers')){const side=i%2?-1:1;g+=flower(cx+side*rx*.62,yt+h*.42,.95+(w/320)*.4,petal)+flower(cx+side*rx*.38,yt+h*.72,.7,mix(petal,'#d9718b',.25))}
+    g+='</g>';s+=g;top={yt,rx,ry};yb=sq?yt-ry*.7:yt;

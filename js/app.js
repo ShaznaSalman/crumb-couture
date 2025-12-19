@@ -110,3 +110,9 @@ function cakeSVG(st,anim=false){
     if(deco.has('pearls')){for(let x=L+6;x<=R-6;x+=11)g+=`<circle cx="${x}" cy="${edge(x,yb)-4}" r="4.3" fill="#fffdf8" stroke="#e0d4c4" stroke-width=".8"/><circle cx="${x-1.3}" cy="${edge(x,yb)-5.5}" r="1.3" fill="#fff"/>`}
     if(deco.has('flowers')){const side=i%2?-1:1;g+=flower(cx+side*rx*.62,yt+h*.42,.95+(w/320)*.4,petal)+flower(cx+side*rx*.38,yt+h*.72,.7,mix(petal,'#d9718b',.25))}
     g+='</g>';s+=g;top={yt,rx,ry};yb=sq?yt-ry*.7:yt;
+  }
+  // top decorations
+  const T=top;let ty=T.yt;
+  if(deco.has('berries')){for(let k=0;k<7;k++){const x=cx+(r()-.5)*T.rx*1.3,y=T.yt-r()*T.ry*.6;const red=k%3!==2;
+    s+=red?`<path d="M${x-7} ${y-4}Q${x} ${y-10} ${x+7} ${y-4}Q${x+5} ${y+8} ${x} ${y+9}Q${x-5} ${y+8} ${x-7} ${y-4}Z" fill="#d7263d"/><path d="M${x-4} ${y-6}l4 -4 4 4" stroke="#3f8f4f" stroke-width="2.2" fill="none"/>`
+          :`<circle cx="${x}" cy="${y}" r="5.5" fill="#3a4f9c"/><circle cx="${x-1.5}" cy="${y-1.5}" r="1.4" fill="#8ea2e0"/>`}ty-=10}

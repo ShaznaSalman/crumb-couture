@@ -116,3 +116,6 @@ function cakeSVG(st,anim=false){
   if(deco.has('berries')){for(let k=0;k<7;k++){const x=cx+(r()-.5)*T.rx*1.3,y=T.yt-r()*T.ry*.6;const red=k%3!==2;
     s+=red?`<path d="M${x-7} ${y-4}Q${x} ${y-10} ${x+7} ${y-4}Q${x+5} ${y+8} ${x} ${y+9}Q${x-5} ${y+8} ${x-7} ${y-4}Z" fill="#d7263d"/><path d="M${x-4} ${y-6}l4 -4 4 4" stroke="#3f8f4f" stroke-width="2.2" fill="none"/>`
           :`<circle cx="${x}" cy="${y}" r="5.5" fill="#3a4f9c"/><circle cx="${x-1.5}" cy="${y-1.5}" r="1.4" fill="#8ea2e0"/>`}ty-=10}
+  if(deco.has('macarons')){const cols=['#f4b6c2','#b8d8c6','#c9b2dd'];
+    cols.forEach((c,k)=>{const y=T.yt-8-k*11;s+=`<rect x="${cx-15}" y="${y-5}" width="30" height="5" rx="2.5" fill="${c}"/><rect x="${cx-13}" y="${y}" width="26" height="3" fill="#fff8ef"/><rect x="${cx-15}" y="${y+3}" width="30" height="5" rx="2.5" fill="${c}"/>`});
+    [[-150,380],[150,380],[-120,394],[120,394]].forEach(([dx,y],k)=>{const c=cols[k%3];s+=`<rect x="${cx+dx-14}" y="${y-6}" width="28" height="6" rx="3" fill="${c}"/><rect x="${cx+dx-12}" y="${y}" width="24" height="3" fill="#fff8ef"/><rect x="${cx+dx-14}" y="${y+3}" width="28" height="6" rx="3" fill="${c}"/>`});ty-=34}

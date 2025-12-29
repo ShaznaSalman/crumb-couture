@@ -119,3 +119,6 @@ function cakeSVG(st,anim=false){
   if(deco.has('macarons')){const cols=['#f4b6c2','#b8d8c6','#c9b2dd'];
     cols.forEach((c,k)=>{const y=T.yt-8-k*11;s+=`<rect x="${cx-15}" y="${y-5}" width="30" height="5" rx="2.5" fill="${c}"/><rect x="${cx-13}" y="${y}" width="26" height="3" fill="#fff8ef"/><rect x="${cx-15}" y="${y+3}" width="30" height="5" rx="2.5" fill="${c}"/>`});
     [[-150,380],[150,380],[-120,394],[120,394]].forEach(([dx,y],k)=>{const c=cols[k%3];s+=`<rect x="${cx+dx-14}" y="${y-6}" width="28" height="6" rx="3" fill="${c}"/><rect x="${cx+dx-12}" y="${y}" width="24" height="3" fill="#fff8ef"/><rect x="${cx+dx-14}" y="${y+3}" width="28" height="6" rx="3" fill="${c}"/>`});ty-=34}
+  if(deco.has('candles')){const m=Math.min(5,Math.max(1,Math.round(T.rx/22)));for(let k=0;k<m;k++){const x=cx+(k-(m-1)/2)*Math.min(20,T.rx*1.4/m),y=T.yt-2;
+    s+=`<rect x="${x-3}" y="${y-30}" width="6" height="30" rx="2" fill="${['#f4b6c2','#a9c9e8','#f3e1a6','#b8d8c6','#c9b2dd'][k%5]}"/><line x1="${x}" x2="${x}" y1="${y-30}" y2="${y-34}" stroke="#333"/>
+       <ellipse class="flame" cx="${x}" cy="${y-40}" rx="4" ry="7.5" fill="#ffb627"/><ellipse class="flame" cx="${x}" cy="${y-38.5}" rx="2" ry="4" fill="#fff3b0"/>`}ty=Math.min(ty,T.yt-50)}

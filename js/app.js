@@ -122,3 +122,5 @@ function cakeSVG(st,anim=false){
   if(deco.has('candles')){const m=Math.min(5,Math.max(1,Math.round(T.rx/22)));for(let k=0;k<m;k++){const x=cx+(k-(m-1)/2)*Math.min(20,T.rx*1.4/m),y=T.yt-2;
     s+=`<rect x="${x-3}" y="${y-30}" width="6" height="30" rx="2" fill="${['#f4b6c2','#a9c9e8','#f3e1a6','#b8d8c6','#c9b2dd'][k%5]}"/><line x1="${x}" x2="${x}" y1="${y-30}" y2="${y-34}" stroke="#333"/>
        <ellipse class="flame" cx="${x}" cy="${y-40}" rx="4" ry="7.5" fill="#ffb627"/><ellipse class="flame" cx="${x}" cy="${y-38.5}" rx="2" ry="4" fill="#fff3b0"/>`}ty=Math.min(ty,T.yt-50)}
+  if(st.topper){const tyy=ty-26;s+=`<line x1="${cx-30}" x2="${cx-24}" y1="${tyy+6}" y2="${T.yt}" stroke="#c9a35c" stroke-width="2"/><line x1="${cx+30}" x2="${cx+24}" y1="${tyy+6}" y2="${T.yt}" stroke="#c9a35c" stroke-width="2"/>
+    <text x="${cx}" y="${tyy}" text-anchor="middle" font-family="Great Vibes, Brush Script MT, cursive" font-size="34" fill="url(#${id}g)" stroke="#a77b2c" stroke-width=".4">${esc(st.topper)}</text>`}

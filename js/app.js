@@ -124,3 +124,12 @@ function cakeSVG(st,anim=false){
        <ellipse class="flame" cx="${x}" cy="${y-40}" rx="4" ry="7.5" fill="#ffb627"/><ellipse class="flame" cx="${x}" cy="${y-38.5}" rx="2" ry="4" fill="#fff3b0"/>`}ty=Math.min(ty,T.yt-50)}
   if(st.topper){const tyy=ty-26;s+=`<line x1="${cx-30}" x2="${cx-24}" y1="${tyy+6}" y2="${T.yt}" stroke="#c9a35c" stroke-width="2"/><line x1="${cx+30}" x2="${cx+24}" y1="${tyy+6}" y2="${T.yt}" stroke="#c9a35c" stroke-width="2"/>
     <text x="${cx}" y="${tyy}" text-anchor="middle" font-family="Great Vibes, Brush Script MT, cursive" font-size="34" fill="url(#${id}g)" stroke="#a77b2c" stroke-width=".4">${esc(st.topper)}</text>`}
+  return`<svg viewBox="0 ${st.topper?-10:20} 400 ${st.topper?440:410}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+}
+
+/* =============== PRICING =============== */
+function calc(st){
+  const sizes=SIZES[st.tiers],mult=st.shape==='square'?1.27:1;
+  const serves=Math.round(sizes.reduce((a,d)=>a+.4*d*d,0)*mult);
+  const fl=FLAVORS[st.flavor];let price=serves*fl.r,parts=[`${serves} × ${CUR}${fl.r.toFixed(2)} sponge`];
+  const fin=FINISHES[st.finish].p;if(fin){price+=fin;parts.push(`${st.finish} ${fin>0?'+':'−'}${CUR}${Math.abs(fin)}`)}

@@ -133,3 +133,13 @@ function calc(st){
   const serves=Math.round(sizes.reduce((a,d)=>a+.4*d*d,0)*mult);
   const fl=FLAVORS[st.flavor];let price=serves*fl.r,parts=[`${serves} × ${CUR}${fl.r.toFixed(2)} sponge`];
   const fin=FINISHES[st.finish].p;if(fin){price+=fin;parts.push(`${st.finish} ${fin>0?'+':'−'}${CUR}${Math.abs(fin)}`)}
+  (st.deco||[]).forEach(d=>{price+=DECOS[d].p});if(st.deco?.length)parts.push(`decor +${CUR}${st.deco.reduce((a,d)=>a+DECOS[d].p,0)}`);
+  if(st.tiers>1){price+=25*(st.tiers-1);parts.push(`structure +${CUR}${25*(st.tiers-1)}`)}
+  if(st.topper){price+=15;parts.push(`topper +${CUR}15`)}
+  return{serves,price:Math.round(price),parts};
+}
+function servesFor(n,shape='round'){return calc({...BASE,tiers:n,shape,deco:[],topper:''}).serves}
+
+/* =============== STUDIO =============== */
+const D=S.design;
+function opt(container,items,isOn,onClick){

@@ -143,3 +143,9 @@ function servesFor(n,shape='round'){return calc({...BASE,tiers:n,shape,deco:[],t
 /* =============== STUDIO =============== */
 const D=S.design;
 function opt(container,items,isOn,onClick){
+  $(container).innerHTML='';items.forEach(([val,label])=>{const b=document.createElement('button');b.className='opt'+(isOn(val)?' on':'');b.innerHTML=label;b.onclick=()=>onClick(val);$(container).appendChild(b)});
+}
+function renderControls(){
+  opt('#oOcc',OCCASIONS.map(o=>[o,o]),v=>D.occ===v,v=>{D.occ=v;if(v==='Birthday'&&!D.deco.includes('candles'))D.deco.push('candles');update()});
+  $('#oTiers').innerHTML=[1,2,3,4,5].map(t=>`<button class="${D.tiers===t?'on':''}" data-t="${t}">${t}</button>`).join('');
+  $$('#oTiers button').forEach(b=>b.onclick=()=>{D.tiers=+b.dataset.t;update(true)});

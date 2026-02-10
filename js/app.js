@@ -149,3 +149,6 @@ function renderControls(){
   opt('#oOcc',OCCASIONS.map(o=>[o,o]),v=>D.occ===v,v=>{D.occ=v;if(v==='Birthday'&&!D.deco.includes('candles'))D.deco.push('candles');update()});
   $('#oTiers').innerHTML=[1,2,3,4,5].map(t=>`<button class="${D.tiers===t?'on':''}" data-t="${t}">${t}</button>`).join('');
   $$('#oTiers button').forEach(b=>b.onclick=()=>{D.tiers=+b.dataset.t;update(true)});
+  opt('#oShape',[['round','◯ Round'],['square','▢ Square']],v=>D.shape===v,v=>{D.shape=v;update(true)});
+  opt('#oFlavor',Object.entries(FLAVORS).map(([k,f])=>[k,`<span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${f.c};margin-right:6px;vertical-align:-1px;box-shadow:0 0 0 1px #0002"></span>${f.n}`]),v=>D.flavor===v,v=>{D.flavor=v;update()});
+  $('#oFrost').innerHTML=FROSTS.map(c=>`<button class="sw${D.frost===c?' on':''}" style="background:${c}" data-c="${c}" title="${c}"></button>`).join('')+

@@ -152,3 +152,8 @@ function renderControls(){
   opt('#oShape',[['round','◯ Round'],['square','▢ Square']],v=>D.shape===v,v=>{D.shape=v;update(true)});
   opt('#oFlavor',Object.entries(FLAVORS).map(([k,f])=>[k,`<span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${f.c};margin-right:6px;vertical-align:-1px;box-shadow:0 0 0 1px #0002"></span>${f.n}`]),v=>D.flavor===v,v=>{D.flavor=v;update()});
   $('#oFrost').innerHTML=FROSTS.map(c=>`<button class="sw${D.frost===c?' on':''}" style="background:${c}" data-c="${c}" title="${c}"></button>`).join('')+
+    `<label class="sw sw-custom${FROSTS.includes(D.frost)?'':' on'}" title="Custom colour"><input type="color" id="customFrost" value="${D.frost}"></label>`;
+  $$('#oFrost [data-c]').forEach(b=>b.onclick=()=>{D.frost=b.dataset.c;update()});
+  $('#customFrost').oninput=e=>{D.frost=e.target.value;update(false,true)};
+  const pal=PALETTES.find(p=>p.n===S.plan.palette);
+  $('#oPalette').innerHTML=pal?`<small style="color:var(--muted);width:100%">From your mood board · ${pal.n}</small>`+pal.c.map(c=>`<button class="sw${D.frost===c?' on':''}" style="background:${c}" data-c="${c}"></button>`).join(''):'';

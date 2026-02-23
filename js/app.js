@@ -157,3 +157,6 @@ function renderControls(){
   $('#customFrost').oninput=e=>{D.frost=e.target.value;update(false,true)};
   const pal=PALETTES.find(p=>p.n===S.plan.palette);
   $('#oPalette').innerHTML=pal?`<small style="color:var(--muted);width:100%">From your mood board · ${pal.n}</small>`+pal.c.map(c=>`<button class="sw${D.frost===c?' on':''}" style="background:${c}" data-c="${c}"></button>`).join(''):'';
+  $$('#oPalette [data-c]').forEach(b=>b.onclick=()=>{D.frost=b.dataset.c;update()});
+  opt('#oFinish',Object.entries(FINISHES).map(([k,f])=>[k,f.n+(f.p?` <small style="opacity:.6">${f.p>0?'+':'−'}${CUR}${Math.abs(f.p)}</small>`:'')]),v=>D.finish===v,v=>{D.finish=v;update()});
+  opt('#oDeco',Object.entries(DECOS).map(([k,d])=>[k,`${d.i} ${d.n} <small style="opacity:.6">+${CUR}${d.p}</small>`]),v=>D.deco.includes(v),v=>{const i=D.deco.indexOf(v);i<0?D.deco.push(v):D.deco.splice(i,1);update()});

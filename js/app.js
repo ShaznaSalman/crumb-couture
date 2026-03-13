@@ -160,3 +160,12 @@ function renderControls(){
   $$('#oPalette [data-c]').forEach(b=>b.onclick=()=>{D.frost=b.dataset.c;update()});
   opt('#oFinish',Object.entries(FINISHES).map(([k,f])=>[k,f.n+(f.p?` <small style="opacity:.6">${f.p>0?'+':'−'}${CUR}${Math.abs(f.p)}</small>`:'')]),v=>D.finish===v,v=>{D.finish=v;update()});
   opt('#oDeco',Object.entries(DECOS).map(([k,d])=>[k,`${d.i} ${d.n} <small style="opacity:.6">+${CUR}${d.p}</small>`]),v=>D.deco.includes(v),v=>{const i=D.deco.indexOf(v);i<0?D.deco.push(v):D.deco.splice(i,1);update()});
+  $('#oTopper').value=D.topper;$('#oGuests').value=D.guests;
+}
+function update(anim=false,skipControls=false){
+  $('#preview').innerHTML=cakeSVG(D,anim);
+  const c=calc(D);
+  animateNum($('#price'),c.price,CUR);animateNum($('#serves'),c.serves,'');
+  $('#breakdown').textContent=c.parts.join(' · ');
+  $('#bgTxt').textContent=D.occ==='Wedding'?'Forever':D.occ==='Birthday'?'Celebrate':D.occ==='Baby Shower'?'Hello baby':'Sweet';
+  const g=+D.guests||0,sn=$('#serveNote');

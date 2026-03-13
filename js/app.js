@@ -169,3 +169,8 @@ function update(anim=false,skipControls=false){
   $('#breakdown').textContent=c.parts.join(' · ');
   $('#bgTxt').textContent=D.occ==='Wedding'?'Forever':D.occ==='Birthday'?'Celebrate':D.occ==='Baby Shower'?'Hello baby':'Sweet';
   const g=+D.guests||0,sn=$('#serveNote');
+  if(!g)sn.textContent='';
+  else if(c.serves>=g){sn.className='servenote ok';sn.textContent=`✓ Perfect — this cake serves about ${c.serves}, enough for ${g} guests${c.serves>g*1.6?' (with plenty left over!)':''}.`}
+  else{let need=[1,2,3,4,5].find(t=>servesFor(t,D.shape)>=g);sn.className='servenote';
+    sn.textContent=need?`This serves ~${c.serves}. For ${g} guests try ${need} tiers, or add a dessert table.`:`For ${g} guests, pair a 5-tier cake with cupcakes or a cutting cake.`}
+  if(!skipControls)renderControls();persist();

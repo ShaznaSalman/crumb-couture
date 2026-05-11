@@ -174,3 +174,9 @@ function update(anim=false,skipControls=false){
   else{let need=[1,2,3,4,5].find(t=>servesFor(t,D.shape)>=g);sn.className='servenote';
     sn.textContent=need?`This serves ~${c.serves}. For ${g} guests try ${need} tiers, or add a dessert table.`:`For ${g} guests, pair a 5-tier cake with cupcakes or a cutting cake.`}
   if(!skipControls)renderControls();persist();
+}
+function animateNum(el,to,prefix){const from=+(el.dataset.v||0);el.dataset.v=to;const t0=performance.now();
+  const step=t=>{const k=Math.min(1,(t-t0)/500),v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));el.textContent=prefix+v.toLocaleString();if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+$('#oTopper').oninput=e=>{D.topper=e.target.value;update(false,true)};
+$('#oGuests').oninput=e=>{D.guests=+e.target.value;update(false,true)};
+$('#surprise').onclick=()=>{const pk=a=>a[Math.floor(Math.random()*a.length)];

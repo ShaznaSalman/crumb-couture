@@ -180,3 +180,7 @@ function animateNum(el,to,prefix){const from=+(el.dataset.v||0);el.dataset.v=to;
 $('#oTopper').oninput=e=>{D.topper=e.target.value;update(false,true)};
 $('#oGuests').oninput=e=>{D.guests=+e.target.value;update(false,true)};
 $('#surprise').onclick=()=>{const pk=a=>a[Math.floor(Math.random()*a.length)];
+  Object.assign(D,{tiers:1+Math.floor(Math.random()*5),shape:Math.random()<.75?'round':'square',flavor:pk(Object.keys(FLAVORS)),frost:pk(FROSTS),finish:pk(Object.keys(FINISHES)),
+    deco:Object.keys(DECOS).filter(()=>Math.random()<.35)});update(true);burst(innerWidth*.3,innerHeight*.5,60)};
+$('#saveDesign').onclick=e=>{const c=calc(D);S.designs.unshift({...JSON.parse(JSON.stringify(D)),id:Date.now(),name:`${D.occ} cake #${S.designs.length+1}`,price:c.price,serves:c.serves});
+  S.sel.push(S.designs[0].id);persist();renderSaved();burst(e.clientX,e.clientY,120);toast('♥ Saved to your designs — find them in “Get a quote”')};

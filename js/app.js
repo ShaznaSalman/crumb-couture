@@ -184,3 +184,9 @@ $('#surprise').onclick=()=>{const pk=a=>a[Math.floor(Math.random()*a.length)];
     deco:Object.keys(DECOS).filter(()=>Math.random()<.35)});update(true);burst(innerWidth*.3,innerHeight*.5,60)};
 $('#saveDesign').onclick=e=>{const c=calc(D);S.designs.unshift({...JSON.parse(JSON.stringify(D)),id:Date.now(),name:`${D.occ} cake #${S.designs.length+1}`,price:c.price,serves:c.serves});
   S.sel.push(S.designs[0].id);persist();renderSaved();burst(e.clientX,e.clientY,120);toast('♥ Saved to your designs — find them in “Get a quote”')};
+function loadDesign(st,anim=true){Object.assign(D,{...BASE,...JSON.parse(JSON.stringify(st)),deco:[...(st.deco||[])]});update(anim);document.querySelector('#studio').scrollIntoView({behavior:'smooth'})}
+
+/* =============== GALLERY =============== */
+const cats=['All','Cakes','Bakes','Wedding'];
+$('#filters').innerHTML=cats.map(c=>`<button class="${c==='All'?'on':''}" data-c="${c}">${c}</button>`).join('');
+$('#gallery').innerHTML=GALLERY.map((g,i)=>`<div class="item reveal" data-cat="${g.cat}" style="transition-delay:${(i%4)*.08}s"><div class="inner"><div class="glare"></div>

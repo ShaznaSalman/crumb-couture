@@ -190,3 +190,5 @@ function loadDesign(st,anim=true){Object.assign(D,{...BASE,...JSON.parse(JSON.st
 const cats=['All','Cakes','Bakes','Wedding'];
 $('#filters').innerHTML=cats.map(c=>`<button class="${c==='All'?'on':''}" data-c="${c}">${c}</button>`).join('');
 $('#gallery').innerHTML=GALLERY.map((g,i)=>`<div class="item reveal" data-cat="${g.cat}" style="transition-delay:${(i%4)*.08}s"><div class="inner"><div class="glare"></div>
+  <div class="pic" style="background:${g.bg}"><span class="lbl">${g.cat}</span>${g.cake?cakeSVG({...BASE,deco:[],topper:'',...g.cake}):`<span class="em">${g.e}</span>`}</div>
+  <div class="info"><h3>${g.n}</h3><p>${g.d}</p><div class="foot"><span class="price">${g.p}</span>${g.cake?`<button class="btn primary sm" data-g="${i}">✦ Customise</button>`:`<button class="btn ghost sm" data-add="${i}">Add to quote</button>`}</div></div></div></div>`).join('');

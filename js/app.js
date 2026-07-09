@@ -192,3 +192,6 @@ $('#filters').innerHTML=cats.map(c=>`<button class="${c==='All'?'on':''}" data-c
 $('#gallery').innerHTML=GALLERY.map((g,i)=>`<div class="item reveal" data-cat="${g.cat}" style="transition-delay:${(i%4)*.08}s"><div class="inner"><div class="glare"></div>
   <div class="pic" style="background:${g.bg}"><span class="lbl">${g.cat}</span>${g.cake?cakeSVG({...BASE,deco:[],topper:'',...g.cake}):`<span class="em">${g.e}</span>`}</div>
   <div class="info"><h3>${g.n}</h3><p>${g.d}</p><div class="foot"><span class="price">${g.p}</span>${g.cake?`<button class="btn primary sm" data-g="${i}">✦ Customise</button>`:`<button class="btn ghost sm" data-add="${i}">Add to quote</button>`}</div></div></div></div>`).join('');
+$$('#filters button').forEach(b=>b.onclick=()=>{$$('#filters button').forEach(x=>x.classList.toggle('on',x===b));
+  $$('.item').forEach(it=>{const show=b.dataset.c==='All'||it.dataset.cat===b.dataset.c;it.classList.toggle('hide',!show);if(show){it.classList.remove('in');requestAnimationFrame(()=>requestAnimationFrame(()=>it.classList.add('in')))}})});
+$$('[data-g]').forEach(b=>b.onclick=()=>{const g=GALLERY[b.dataset.g];loadDesign({...BASE,deco:[],topper:'',...g.cake,guests:D.guests});toast(`Loaded “${g.n}” — make it yours!`)});

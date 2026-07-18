@@ -195,3 +195,8 @@ $('#gallery').innerHTML=GALLERY.map((g,i)=>`<div class="item reveal" data-cat="$
 $$('#filters button').forEach(b=>b.onclick=()=>{$$('#filters button').forEach(x=>x.classList.toggle('on',x===b));
   $$('.item').forEach(it=>{const show=b.dataset.c==='All'||it.dataset.cat===b.dataset.c;it.classList.toggle('hide',!show);if(show){it.classList.remove('in');requestAnimationFrame(()=>requestAnimationFrame(()=>it.classList.add('in')))}})});
 $$('[data-g]').forEach(b=>b.onclick=()=>{const g=GALLERY[b.dataset.g];loadDesign({...BASE,deco:[],topper:'',...g.cake,guests:D.guests});toast(`Loaded “${g.n}” — make it yours!`)});
+$$('[data-add]').forEach(b=>b.onclick=e=>{const g=GALLERY[b.dataset.add];S.extras=S.extras||[];if(!S.extras.includes(g.n))S.extras.push(g.n);persist();renderSaved();burst(e.clientX,e.clientY,50);toast(`🧁 ${g.n} added to your quote`)});
+// 3D tilt
+$$('.item').forEach(it=>{const inner=it.querySelector('.inner');
+  it.addEventListener('mousemove',e=>{const r=it.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    inner.style.transform=`rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*14}deg)`;inner.style.setProperty('--gx',x*100+'%');inner.style.setProperty('--gy',y*100+'%')});

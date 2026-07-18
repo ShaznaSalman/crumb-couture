@@ -200,3 +200,10 @@ $$('[data-add]').forEach(b=>b.onclick=e=>{const g=GALLERY[b.dataset.add];S.extra
 $$('.item').forEach(it=>{const inner=it.querySelector('.inner');
   it.addEventListener('mousemove',e=>{const r=it.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
     inner.style.transform=`rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*14}deg)`;inner.style.setProperty('--gx',x*100+'%');inner.style.setProperty('--gy',y*100+'%')});
+  it.addEventListener('mouseleave',()=>inner.style.transform='')});
+
+/* =============== PLANNER =============== */
+const P=S.plan;
+$('#pType').innerHTML=OCCASIONS.filter(o=>o!=='Just Because').map(o=>`<option>${o}</option>`).join('');
+$('#qType').innerHTML=$('#pType').innerHTML;
+function tasksFor(type){if(!P.tasks[type]){const tpl=TASKS[type]||TASKS._default;P.tasks[type]=Object.entries(tpl).flatMap(([g,arr])=>arr.map(t=>({t,g,done:false})))}return P.tasks[type]}

@@ -207,3 +207,10 @@ const P=S.plan;
 $('#pType').innerHTML=OCCASIONS.filter(o=>o!=='Just Because').map(o=>`<option>${o}</option>`).join('');
 $('#qType').innerHTML=$('#pType').innerHTML;
 function tasksFor(type){if(!P.tasks[type]){const tpl=TASKS[type]||TASKS._default;P.tasks[type]=Object.entries(tpl).flatMap(([g,arr])=>arr.map(t=>({t,g,done:false})))}return P.tasks[type]}
+function renderProfile(){
+  $('#pType').value=P.type;$('#pNames').value=P.names;$('#pDate').value=P.date;$('#pGuests').value=P.guests;$('#pBudget').value=P.budget;
+  const nm=P.names.trim();$('#eventTitle').textContent=nm?`${nm}'s ${P.type}`:`Your ${P.type}`;
+  $('#qDate').value=$('#qDate').value||P.date;$('#qType').value=P.type;if(!$('#qGuests').value)$('#qGuests').value=P.guests;
+}
+['pType','pNames','pDate','pGuests','pBudget'].forEach(id=>$('#'+id).addEventListener('input',e=>{
+  const k={pType:'type',pNames:'names',pDate:'date',pGuests:'guests',pBudget:'budget'}[id];

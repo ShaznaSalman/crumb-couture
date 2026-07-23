@@ -214,3 +214,10 @@ function renderProfile(){
 }
 ['pType','pNames','pDate','pGuests','pBudget'].forEach(id=>$('#'+id).addEventListener('input',e=>{
   const k={pType:'type',pNames:'names',pDate:'date',pGuests:'guests',pBudget:'budget'}[id];
+  P[k]=['guests','budget'].includes(k)?+e.target.value:e.target.value;
+  if(k==='date')$('#qDate').value=P.date;if(k==='guests')$('#qGuests').value=P.guests;
+  persist();renderProfile();renderBudget();renderTasks();renderCalc();
+}));
+$$('#ptabs button').forEach(b=>b.onclick=()=>{$$('#ptabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.ppanel').forEach(p=>p.classList.toggle('on',p.id==='pp-'+b.dataset.p))});
+// countdown
+$('#countdown').innerHTML=['Days','Hours','Minutes','Seconds'].map(u=>`<div class="cd"><b>0</b><span>${u}</span></div>`).join('');

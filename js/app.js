@@ -221,3 +221,9 @@ function renderProfile(){
 $$('#ptabs button').forEach(b=>b.onclick=()=>{$$('#ptabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.ppanel').forEach(p=>p.classList.toggle('on',p.id==='pp-'+b.dataset.p))});
 // countdown
 $('#countdown').innerHTML=['Days','Hours','Minutes','Seconds'].map(u=>`<div class="cd"><b>0</b><span>${u}</span></div>`).join('');
+function tickCountdown(){
+  const els=$$('.cd b');
+  if(!P.date){els.forEach(e=>e.textContent='–');$('#cdNote').textContent='Pick your event date above to start the countdown.';return}
+  let diff=new Date(P.date+'T00:00:00')-new Date();
+  if(diff<=0){els.forEach(e=>e.textContent='0');$('#cdNote').textContent='🎉 It’s celebration time!';return}
+  const v=[Math.floor(diff/864e5),Math.floor(diff/36e5)%24,Math.floor(diff/6e4)%60,Math.floor(diff/1e3)%60];

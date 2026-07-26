@@ -227,3 +227,10 @@ function tickCountdown(){
   let diff=new Date(P.date+'T00:00:00')-new Date();
   if(diff<=0){els.forEach(e=>e.textContent='0');$('#cdNote').textContent='🎉 It’s celebration time!';return}
   const v=[Math.floor(diff/864e5),Math.floor(diff/36e5)%24,Math.floor(diff/6e4)%60,Math.floor(diff/1e3)%60];
+  els.forEach((e,i)=>{if(e.textContent!=String(v[i])){e.textContent=v[i];e.classList.remove('tick');void e.offsetWidth;e.classList.add('tick')}});
+  $('#cdNote').textContent=`Until ${new Date(P.date+'T00:00:00').toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}`+(v[0]>90?' — perfect time to book your cake tasting.':v[0]>30?' — time to finalise your cake design!':' — the countdown is on! ✨');
+}
+setInterval(tickCountdown,1000);
+// budget
+function renderBudget(){
+  const tot=P.budget||0,sum=BUDGET_CATS.reduce((a,c)=>a+(P.alloc[c[0]]||0),0);

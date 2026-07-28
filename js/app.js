@@ -234,3 +234,6 @@ setInterval(tickCountdown,1000);
 // budget
 function renderBudget(){
   const tot=P.budget||0,sum=BUDGET_CATS.reduce((a,c)=>a+(P.alloc[c[0]]||0),0);
+  $('#brows').innerHTML=BUDGET_CATS.map(([n,,col])=>{const p=P.alloc[n]||0;return`<div class="brow"><i style="background:${col}"></i><span>${n}</span><input type="range" min="0" max="60" value="${p}" data-b="${n}"><span>${p}%</span><b>${CUR}${Math.round(tot*p/100).toLocaleString()}</b></div>`}).join('');
+  $$('[data-b]').forEach(i=>i.oninput=()=>{P.alloc[i.dataset.b]=+i.value;persist();renderBudget()});
+  let acc=0;const stops=BUDGET_CATS.map(([n,,col])=>{const p=(P.alloc[n]||0)/(sum||1)*100,s=`${col} ${acc}% ${acc+p}%`;acc+=p;return s});

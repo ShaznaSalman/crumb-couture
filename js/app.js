@@ -242,3 +242,9 @@ function renderBudget(){
   $('#bSum').innerHTML=sum===100?'<span class="okc">✓ Allocated 100%</span>':`<span class="warn">Allocated ${sum}% — ${sum>100?'over':'under'} by ${Math.abs(100-sum)}%</span>`;
 }
 $('#bBalance').onclick=()=>{const sum=BUDGET_CATS.reduce((a,c)=>a+(P.alloc[c[0]]||0),0)||1;let run=0;
+  BUDGET_CATS.forEach(([n],i)=>{if(i===BUDGET_CATS.length-1)P.alloc[n]=100-run;else{P.alloc[n]=Math.round((P.alloc[n]||0)/sum*100);run+=P.alloc[n]}});persist();renderBudget()};
+// tasks
+function renderTasks(){
+  const list=tasksFor(P.type),groups=[...new Set(list.map(t=>t.g))],done=list.filter(t=>t.done).length;
+  $('#tProg').textContent=`${done} of ${list.length} done`;$('#tBar').style.width=(list.length?done/list.length*100:0)+'%';
+  $('#newTaskGroup').innerHTML=groups.map(g=>`<option>${g}</option>`).join('');

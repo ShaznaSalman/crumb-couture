@@ -248,3 +248,6 @@ function renderTasks(){
   const list=tasksFor(P.type),groups=[...new Set(list.map(t=>t.g))],done=list.filter(t=>t.done).length;
   $('#tProg').textContent=`${done} of ${list.length} done`;$('#tBar').style.width=(list.length?done/list.length*100:0)+'%';
   $('#newTaskGroup').innerHTML=groups.map(g=>`<option>${g}</option>`).join('');
+  $('#tasks').innerHTML=groups.map(g=>`<div class="tgroup"><h4>${g}</h4>${list.map((t,i)=>t.g!==g?'':`<label class="task${t.done?' done':''}"><input type="checkbox" data-t="${i}" ${t.done?'checked':''}><span>${esc(t.t)}</span><button type="button" data-del="${i}" title="Remove">✕</button></label>`).join('')}</div>`).join('');
+  $$('[data-t]').forEach(c=>c.onchange=e=>{list[c.dataset.t].done=c.checked;persist();renderTasks();if(c.checked){const r=c.getBoundingClientRect();burst(r.left,r.top,25)}
+    if(list.every(t=>t.done)){burst(innerWidth/2,innerHeight/3,200);toast('🎉 Everything is done — enjoy your celebration!')}});

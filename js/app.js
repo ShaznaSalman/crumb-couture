@@ -251,3 +251,10 @@ function renderTasks(){
   $('#tasks').innerHTML=groups.map(g=>`<div class="tgroup"><h4>${g}</h4>${list.map((t,i)=>t.g!==g?'':`<label class="task${t.done?' done':''}"><input type="checkbox" data-t="${i}" ${t.done?'checked':''}><span>${esc(t.t)}</span><button type="button" data-del="${i}" title="Remove">✕</button></label>`).join('')}</div>`).join('');
   $$('[data-t]').forEach(c=>c.onchange=e=>{list[c.dataset.t].done=c.checked;persist();renderTasks();if(c.checked){const r=c.getBoundingClientRect();burst(r.left,r.top,25)}
     if(list.every(t=>t.done)){burst(innerWidth/2,innerHeight/3,200);toast('🎉 Everything is done — enjoy your celebration!')}});
+  $$('[data-del]').forEach(b=>b.onclick=e=>{e.preventDefault();list.splice(+b.dataset.del,1);persist();renderTasks()});
+}
+$('#addTask').onclick=()=>{const v=$('#newTask').value.trim();if(!v)return;tasksFor(P.type).push({t:v,g:$('#newTaskGroup').value,done:false});$('#newTask').value='';persist();renderTasks()};
+$('#newTask').onkeydown=e=>{if(e.key==='Enter')$('#addTask').click()};
+// dessert calc
+let dMode='cake';
+$$('#dMode .opt').forEach(b=>b.onclick=()=>{dMode=b.dataset.m;$$('#dMode .opt').forEach(x=>x.classList.toggle('on',x===b));renderCalc()});

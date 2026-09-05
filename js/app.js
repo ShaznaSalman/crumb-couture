@@ -258,3 +258,8 @@ $('#newTask').onkeydown=e=>{if(e.key==='Enter')$('#addTask').click()};
 // dessert calc
 let dMode='cake';
 $$('#dMode .opt').forEach(b=>b.onclick=()=>{dMode=b.dataset.m;$$('#dMode .opt').forEach(x=>x.classList.toggle('on',x===b));renderCalc()});
+function recTiers(){const g=P.guests||0,need=dMode==='table'?g*.65:g;return[1,2,3,4,5].find(t=>servesFor(t)>=need)||5}
+function renderCalc(){
+  const g=P.guests||0,t=recTiers(),items=[[t,`cake tier${t>1?'s':''} (serves ~${servesFor(t)})`]];
+  if(dMode==='table')items.push([Math.ceil(g*.5),'cupcakes'],[Math.ceil(g*1.5),'macarons'],[Math.ceil(g*.75),'cookies'],[Math.ceil(g*.4),'brownie bites']);
+  else if(servesFor(5)<g)items.push([Math.ceil((g-servesFor(5))/12),'kitchen cutting cakes (extra portions)']);

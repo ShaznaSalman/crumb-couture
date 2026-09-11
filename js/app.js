@@ -263,3 +263,9 @@ function renderCalc(){
   const g=P.guests||0,t=recTiers(),items=[[t,`cake tier${t>1?'s':''} (serves ~${servesFor(t)})`]];
   if(dMode==='table')items.push([Math.ceil(g*.5),'cupcakes'],[Math.ceil(g*1.5),'macarons'],[Math.ceil(g*.75),'cookies'],[Math.ceil(g*.4),'brownie bites']);
   else if(servesFor(5)<g)items.push([Math.ceil((g-servesFor(5))/12),'kitchen cutting cakes (extra portions)']);
+  $('#calc').innerHTML=items.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')+`<div><b>${g}</b><span>guests planned</span></div>`;
+}
+$('#useCalc').onclick=()=>{D.tiers=recTiers();D.guests=P.guests;D.occ=OCCASIONS.includes(P.type)?P.type:D.occ;update(true);$('#studio').scrollIntoView({behavior:'smooth'})};
+// mood
+function renderPalettes(){
+  $('#palettes').innerHTML=PALETTES.map(p=>`<button class="pal${P.palette===p.n?' on':''}" data-pal="${p.n}"><div class="cols">${p.c.map(c=>`<i style="background:${c}"></i>`).join('')}</div><b>${p.n}</b><small>${p.d}</small></button>`).join('');

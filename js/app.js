@@ -269,3 +269,6 @@ $('#useCalc').onclick=()=>{D.tiers=recTiers();D.guests=P.guests;D.occ=OCCASIONS.
 // mood
 function renderPalettes(){
   $('#palettes').innerHTML=PALETTES.map(p=>`<button class="pal${P.palette===p.n?' on':''}" data-pal="${p.n}"><div class="cols">${p.c.map(c=>`<i style="background:${c}"></i>`).join('')}</div><b>${p.n}</b><small>${p.d}</small></button>`).join('');
+  $$('[data-pal]').forEach(b=>b.onclick=e=>{P.palette=b.dataset.pal;applyPalette();persist();renderPalettes();renderControls();burst(e.clientX,e.clientY,40);toast('🎨 Palette added to the cake studio swatches')});
+}
+function applyPalette(){const p=PALETTES.find(x=>x.n===P.palette);if(!p)return;const main=p.c.slice().sort((a,b)=>lum(a)-lum(b))[1];document.documentElement.style.setProperty('--theme',lum(main)>.75?'#d9718b':main)}

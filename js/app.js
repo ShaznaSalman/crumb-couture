@@ -272,3 +272,10 @@ function renderPalettes(){
   $$('[data-pal]').forEach(b=>b.onclick=e=>{P.palette=b.dataset.pal;applyPalette();persist();renderPalettes();renderControls();burst(e.clientX,e.clientY,40);toast('🎨 Palette added to the cake studio swatches')});
 }
 function applyPalette(){const p=PALETTES.find(x=>x.n===P.palette);if(!p)return;const main=p.c.slice().sort((a,b)=>lum(a)-lum(b))[1];document.documentElement.style.setProperty('--theme',lum(main)>.75?'#d9718b':main)}
+
+/* =============== SAVED + QUOTE =============== */
+function renderSaved(){
+  const ex=S.extras||[];
+  $('#saved').innerHTML=(S.designs.length||ex.length)?S.designs.map(d=>`<div class="sv${S.sel.includes(d.id)?' sel':''}"><button class="x" data-rm="${d.id}" title="Delete">✕</button>${cakeSVG(d)}
+     <b>${esc(d.name)}</b><small>${CUR}${d.price} · serves ${d.serves}</small>
+     <div class="acts"><button class="btn sm ${S.sel.includes(d.id)?'primary':'ghost'}" data-sel="${d.id}">${S.sel.includes(d.id)?'✓ In quote':'Add'}</button><button class="btn ghost sm" data-ed="${d.id}">Edit</button></div></div>`).join('')

@@ -279,3 +279,5 @@ function renderSaved(){
   $('#saved').innerHTML=(S.designs.length||ex.length)?S.designs.map(d=>`<div class="sv${S.sel.includes(d.id)?' sel':''}"><button class="x" data-rm="${d.id}" title="Delete">✕</button>${cakeSVG(d)}
      <b>${esc(d.name)}</b><small>${CUR}${d.price} · serves ${d.serves}</small>
      <div class="acts"><button class="btn sm ${S.sel.includes(d.id)?'primary':'ghost'}" data-sel="${d.id}">${S.sel.includes(d.id)?'✓ In quote':'Add'}</button><button class="btn ghost sm" data-ed="${d.id}">Edit</button></div></div>`).join('')
+     +ex.map(n=>`<div class="sv sel"><button class="x" data-rx="${esc(n)}">✕</button><div style="font-size:3.4rem;height:130px;display:flex;align-items:center;justify-content:center">${GALLERY.find(g=>g.n===n)?.e||'🍰'}</div><b>${esc(n)}</b><small>${GALLERY.find(g=>g.n===n)?.p||''}</small></div>`).join('')
+    :'<p style="color:var(--muted)">No designs yet — create one in the <a href="#studio" style="color:var(--rose)">cake studio</a> and press “Save design”.</p>';

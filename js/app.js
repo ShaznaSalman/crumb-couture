@@ -285,3 +285,9 @@ function renderSaved(){
   $$('[data-sel]').forEach(b=>b.onclick=()=>{const id=+b.dataset.sel,i=S.sel.indexOf(id);i<0?S.sel.push(id):S.sel.splice(i,1);persist();renderSaved()});
   $$('[data-ed]').forEach(b=>b.onclick=()=>loadDesign(S.designs.find(d=>d.id===+b.dataset.ed)));
   $$('[data-rx]').forEach(b=>b.onclick=()=>{S.extras=ex.filter(n=>n!==b.dataset.rx);persist();renderSaved()});
+}
+$('#qform').onsubmit=e=>{
+  e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
+  const ds=S.designs.filter(d=>S.sel.includes(d.id)),ex=S.extras||[];
+  const lines=[`QUOTE REQUEST — Crumb & Couture`,``,`Name: ${f.name}`,`Email: ${f.email}`,f.phone?`Phone: ${f.phone}`:'',`Event: ${f.type}${f.date?' on '+f.date:''}`,`Guests: ${f.guests||'—'}`,`Delivery: ${f.delivery}`,``,
+    `CAKES (${ds.length}):`,...(ds.length?ds.map((d,i)=>`${i+1}. ${d.name} — ${d.tiers} tier ${d.shape}, ${FLAVORS[d.flavor].n}, ${FINISHES[d.finish].n} finish, frosting ${d.frost}${d.deco.length?', '+d.deco.map(x=>DECOS[x].n).join(', '):''}${d.topper?`, topper “${d.topper}”`:''} · serves ~${d.serves} · est. ${CUR}${d.price}`):['(none selected)']),

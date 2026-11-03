@@ -281,3 +281,7 @@ function renderSaved(){
      <div class="acts"><button class="btn sm ${S.sel.includes(d.id)?'primary':'ghost'}" data-sel="${d.id}">${S.sel.includes(d.id)?'✓ In quote':'Add'}</button><button class="btn ghost sm" data-ed="${d.id}">Edit</button></div></div>`).join('')
      +ex.map(n=>`<div class="sv sel"><button class="x" data-rx="${esc(n)}">✕</button><div style="font-size:3.4rem;height:130px;display:flex;align-items:center;justify-content:center">${GALLERY.find(g=>g.n===n)?.e||'🍰'}</div><b>${esc(n)}</b><small>${GALLERY.find(g=>g.n===n)?.p||''}</small></div>`).join('')
     :'<p style="color:var(--muted)">No designs yet — create one in the <a href="#studio" style="color:var(--rose)">cake studio</a> and press “Save design”.</p>';
+  $$('[data-rm]').forEach(b=>b.onclick=()=>{const id=+b.dataset.rm;S.designs=S.designs.filter(d=>d.id!==id);S.sel=S.sel.filter(x=>x!==id);persist();renderSaved()});
+  $$('[data-sel]').forEach(b=>b.onclick=()=>{const id=+b.dataset.sel,i=S.sel.indexOf(id);i<0?S.sel.push(id):S.sel.splice(i,1);persist();renderSaved()});
+  $$('[data-ed]').forEach(b=>b.onclick=()=>loadDesign(S.designs.find(d=>d.id===+b.dataset.ed)));
+  $$('[data-rx]').forEach(b=>b.onclick=()=>{S.extras=ex.filter(n=>n!==b.dataset.rx);persist();renderSaved()});

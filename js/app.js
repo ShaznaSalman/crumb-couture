@@ -291,3 +291,6 @@ $('#qform').onsubmit=e=>{
   const ds=S.designs.filter(d=>S.sel.includes(d.id)),ex=S.extras||[];
   const lines=[`QUOTE REQUEST — Crumb & Couture`,``,`Name: ${f.name}`,`Email: ${f.email}`,f.phone?`Phone: ${f.phone}`:'',`Event: ${f.type}${f.date?' on '+f.date:''}`,`Guests: ${f.guests||'—'}`,`Delivery: ${f.delivery}`,``,
     `CAKES (${ds.length}):`,...(ds.length?ds.map((d,i)=>`${i+1}. ${d.name} — ${d.tiers} tier ${d.shape}, ${FLAVORS[d.flavor].n}, ${FINISHES[d.finish].n} finish, frosting ${d.frost}${d.deco.length?', '+d.deco.map(x=>DECOS[x].n).join(', '):''}${d.topper?`, topper “${d.topper}”`:''} · serves ~${d.serves} · est. ${CUR}${d.price}`):['(none selected)']),
+    ex.length?``:'',ex.length?`BAKES: ${ex.join(', ')}`:'',``,f.notes?`Notes: ${f.notes}`:'',``,`Estimated cake total: ${CUR}${ds.reduce((a,d)=>a+d.price,0)}`].filter((l,i,a)=>l!==''||a[i-1]!=='');
+  const txt=lines.join('\n');
+  $('#modalBox').innerHTML=`<h2 style="font-family:var(--serif)">Your request is ready 💌</h2><p style="color:var(--muted);margin-top:6px;font-size:.9rem">Here’s a summary of your request. Copy it to send by email or message, or print it for your records.</p><pre>${esc(txt)}</pre>

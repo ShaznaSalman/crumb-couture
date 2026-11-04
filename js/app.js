@@ -294,3 +294,6 @@ $('#qform').onsubmit=e=>{
     ex.length?``:'',ex.length?`BAKES: ${ex.join(', ')}`:'',``,f.notes?`Notes: ${f.notes}`:'',``,`Estimated cake total: ${CUR}${ds.reduce((a,d)=>a+d.price,0)}`].filter((l,i,a)=>l!==''||a[i-1]!=='');
   const txt=lines.join('\n');
   $('#modalBox').innerHTML=`<h2 style="font-family:var(--serif)">Your request is ready 💌</h2><p style="color:var(--muted);margin-top:6px;font-size:.9rem">Here’s a summary of your request. Copy it to send by email or message, or print it for your records.</p><pre>${esc(txt)}</pre>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary sm" id="mCopy">📋 Copy summary</button><button class="btn ghost sm" id="mPrint">🖨 Print</button><button class="btn ghost sm" id="mClose">Close</button></div>`;
+  $('#modal').classList.add('open');burst(innerWidth/2,innerHeight/2,180);
+  $('#mCopy').onclick=()=>navigator.clipboard.writeText(txt).then(()=>toast('Copied to clipboard ✓'),()=>toast('Select the text and copy it manually'));

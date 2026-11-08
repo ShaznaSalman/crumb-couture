@@ -297,3 +297,11 @@ $('#qform').onsubmit=e=>{
     <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary sm" id="mCopy">📋 Copy summary</button><button class="btn ghost sm" id="mPrint">🖨 Print</button><button class="btn ghost sm" id="mClose">Close</button></div>`;
   $('#modal').classList.add('open');burst(innerWidth/2,innerHeight/2,180);
   $('#mCopy').onclick=()=>navigator.clipboard.writeText(txt).then(()=>toast('Copied to clipboard ✓'),()=>toast('Select the text and copy it manually'));
+  $('#mPrint').onclick=()=>{const w=open('','_blank');w.document.write(`<pre style="font-family:sans-serif;white-space:pre-wrap">${esc(txt)}</pre>`);w.document.close();w.print()};
+  $('#mClose').onclick=()=>$('#modal').classList.remove('open');
+};
+$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('open')};
+
+/* =============== EFFECTS =============== */
+// typing
+(function(){const words=['weddings.','birthdays.','baby showers.','anniversaries.','just because.'];let w=0,c=0,del=false;const el=$('#typed');

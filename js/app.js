@@ -305,3 +305,7 @@ $('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('o
 /* =============== EFFECTS =============== */
 // typing
 (function(){const words=['weddings.','birthdays.','baby showers.','anniversaries.','just because.'];let w=0,c=0,del=false;const el=$('#typed');
+  (function loop(){const word=words[w];el.textContent=word.slice(0,c);if(!del&&c===word.length){del=true;return setTimeout(loop,1600)}
+    if(del&&c===0){del=false;w=(w+1)%words.length}c+=del?-1:1;setTimeout(loop,del?45:95)})()})();
+// marquee
+$('#mq').innerHTML=Array(2).fill(['Wedding cakes','✦','Birthday cakes','✦','Cupcakes','✦','Macarons','✦','Dessert tables','✦','Custom toppers','✦','Celebration planning','✦']).flat().map(t=>`<span>${t}</span>`).join('');

@@ -309,3 +309,9 @@ $('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('o
     if(del&&c===0){del=false;w=(w+1)%words.length}c+=del?-1:1;setTimeout(loop,del?45:95)})()})();
 // marquee
 $('#mq').innerHTML=Array(2).fill(['Wedding cakes','✦','Birthday cakes','✦','Cupcakes','✦','Macarons','✦','Dessert tables','✦','Custom toppers','✦','Celebration planning','✦']).flat().map(t=>`<span>${t}</span>`).join('');
+// hero cake
+$('#heroCake').innerHTML=cakeSVG({...BASE,tiers:3,frost:'#fffaf3',deco:['flowers','pearls','gold'],finish:'smooth',topper:''});
+// reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el));
+$$('[data-count]').forEach(el=>{const to=+el.dataset.count,t0=performance.now()+400;const st=t=>{const k=Math.max(0,Math.min(1,(t-t0)/1600));el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString()+(el.dataset.plus!==undefined&&k===1?'+':'');if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)});

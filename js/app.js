@@ -315,3 +315,8 @@ $('#heroCake').innerHTML=cakeSVG({...BASE,tiers:3,frost:'#fffaf3',deco:['flowers
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 $$('.reveal').forEach(el=>io.observe(el));
 $$('[data-count]').forEach(el=>{const to=+el.dataset.count,t0=performance.now()+400;const st=t=>{const k=Math.max(0,Math.min(1,(t-t0)/1600));el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString()+(el.dataset.plus!==undefined&&k===1?'+':'');if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)});
+// nav + progress
+addEventListener('scroll',()=>{$('#nav').classList.toggle('scrolled',scrollY>40);$('#progress').style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+'%'},{passive:true});
+// cursor + sparkles
+(function(){if(matchMedia('(pointer:coarse)').matches)return;const cur=$('#cursor');let x=-100,y=-100,cx=x,cy=y,last=0;
+  addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;const now=performance.now();

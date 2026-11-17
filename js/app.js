@@ -320,3 +320,7 @@ addEventListener('scroll',()=>{$('#nav').classList.toggle('scrolled',scrollY>40)
 // cursor + sparkles
 (function(){if(matchMedia('(pointer:coarse)').matches)return;const cur=$('#cursor');let x=-100,y=-100,cx=x,cy=y,last=0;
   addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;const now=performance.now();
+    if(!reduce&&now-last>40){last=now;const s=document.createElement('span');s.className='spark';s.textContent=['✦','✧','·','❀'][Math.random()*4|0];
+      s.style.left=x+'px';s.style.top=y+'px';s.style.color=['#c9a35c','#d9718b','#f4b6c2'][Math.random()*3|0];s.style.setProperty('--dx',(Math.random()-.5)*40+'px');s.style.setProperty('--dy',(Math.random()*30+10)+'px');
+      document.body.appendChild(s);setTimeout(()=>s.remove(),900)}});
+  (function loop(){cx+=(x-cx)*.18;cy+=(y-cy)*.18;cur.style.transform=`translate(${cx-17}px,${cy-17}px)`;requestAnimationFrame(loop)})();

@@ -324,3 +324,8 @@ addEventListener('scroll',()=>{$('#nav').classList.toggle('scrolled',scrollY>40)
       s.style.left=x+'px';s.style.top=y+'px';s.style.color=['#c9a35c','#d9718b','#f4b6c2'][Math.random()*3|0];s.style.setProperty('--dx',(Math.random()-.5)*40+'px');s.style.setProperty('--dy',(Math.random()*30+10)+'px');
       document.body.appendChild(s);setTimeout(()=>s.remove(),900)}});
   (function loop(){cx+=(x-cx)*.18;cy+=(y-cy)*.18;cur.style.transform=`translate(${cx-17}px,${cy-17}px)`;requestAnimationFrame(loop)})();
+  document.addEventListener('mouseover',e=>cur.classList.toggle('big',!!e.target.closest('a,button,.item,label.sw')));
+})();
+// magnetic buttons + ripple
+document.addEventListener('mousemove',e=>{const m=e.target.closest('.magnet');$$('.magnet').forEach(b=>{if(b!==m)b.style.transform=''});
+  if(m){const r=m.getBoundingClientRect();m.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`}});

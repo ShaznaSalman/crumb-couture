@@ -334,3 +334,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.btn');if(!b)ret
 // hero particles
 (function(){const cv=$('#fx'),c=cv.getContext('2d');let W,H,ps=[],mx=-999,my=-999;const hero=$('#home');
   const size=()=>{W=cv.width=hero.offsetWidth;H=cv.height=hero.offsetHeight};size();addEventListener('resize',size);
+  hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});hero.addEventListener('mouseleave',()=>{mx=my=-999});
+  const cols=['#f4b6c2','#d9718b','#e9c46a','#b8d8c6','#c9b2dd','#a9c9e8'];
+  for(let i=0;i<(reduce?0:90);i++)ps.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vy:.3+Math.random()*.7,vx:(Math.random()-.5)*.3,r:Math.random()*Math.PI,vr:(Math.random()-.5)*.04,
+    t:Math.random()<.2?'petal':Math.random()<.3?'dot':'sprinkle',col:cols[i%6],s:.7+Math.random()*.8});

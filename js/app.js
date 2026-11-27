@@ -329,3 +329,8 @@ addEventListener('scroll',()=>{$('#nav').classList.toggle('scrolled',scrollY>40)
 // magnetic buttons + ripple
 document.addEventListener('mousemove',e=>{const m=e.target.closest('.magnet');$$('.magnet').forEach(b=>{if(b!==m)b.style.transform=''});
   if(m){const r=m.getBoundingClientRect();m.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`}});
+document.addEventListener('click',e=>{const b=e.target.closest('.btn');if(!b)return;const r=b.getBoundingClientRect(),s=document.createElement('span'),d=Math.max(r.width,r.height);
+  s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),600)});
+// hero particles
+(function(){const cv=$('#fx'),c=cv.getContext('2d');let W,H,ps=[],mx=-999,my=-999;const hero=$('#home');
+  const size=()=>{W=cv.width=hero.offsetWidth;H=cv.height=hero.offsetHeight};size();addEventListener('resize',size);

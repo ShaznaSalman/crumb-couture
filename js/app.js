@@ -338,3 +338,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('.btn');if(!b)ret
   const cols=['#f4b6c2','#d9718b','#e9c46a','#b8d8c6','#c9b2dd','#a9c9e8'];
   for(let i=0;i<(reduce?0:90);i++)ps.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vy:.3+Math.random()*.7,vx:(Math.random()-.5)*.3,r:Math.random()*Math.PI,vr:(Math.random()-.5)*.04,
     t:Math.random()<.2?'petal':Math.random()<.3?'dot':'sprinkle',col:cols[i%6],s:.7+Math.random()*.8});
+  (function draw(){c.clearRect(0,0,W,H);
+    ps.forEach(p=>{const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<120){p.x+=dx/d*3;p.y+=dy/d*3}
+      p.y+=p.vy;p.x+=p.vx+Math.sin(p.y/60)*.3;p.r+=p.vr;if(p.y>H+20){p.y=-20;p.x=Math.random()*W}
+      c.save();c.translate(p.x,p.y);c.rotate(p.r);c.scale(p.s,p.s);c.fillStyle=p.col;c.globalAlpha=.85;
+      if(p.t==='sprinkle'){c.beginPath();c.roundRect?c.roundRect(-7,-2,14,4,2):c.rect(-7,-2,14,4);c.fill()}
+      else if(p.t==='dot'){c.beginPath();c.arc(0,0,3.5,0,7);c.fill()}

@@ -344,3 +344,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('.btn');if(!b)ret
       c.save();c.translate(p.x,p.y);c.rotate(p.r);c.scale(p.s,p.s);c.fillStyle=p.col;c.globalAlpha=.85;
       if(p.t==='sprinkle'){c.beginPath();c.roundRect?c.roundRect(-7,-2,14,4,2):c.rect(-7,-2,14,4);c.fill()}
       else if(p.t==='dot'){c.beginPath();c.arc(0,0,3.5,0,7);c.fill()}
+      else{c.beginPath();c.ellipse(0,0,9,5,0,0,7);c.fill();c.globalAlpha=.4;c.fillStyle='#fff';c.beginPath();c.ellipse(-2,-1,4,2,0,0,7);c.fill()}
+      c.restore()});
+    requestAnimationFrame(draw)})();
+})();
+// confetti bursts
+const cf=$('#confetti'),cc=cf.getContext('2d');let bits=[],cfRunning=false;
+const cfSize=()=>{cf.width=innerWidth;cf.height=innerHeight};cfSize();addEventListener('resize',cfSize);
+function burst(x,y,n=80){if(reduce)return;const cols=['#d9718b','#f4b6c2','#e9c46a','#c9a35c','#b8d8c6','#a9c9e8','#c9b2dd'];

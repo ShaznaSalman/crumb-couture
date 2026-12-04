@@ -352,3 +352,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.btn');if(!b)ret
 const cf=$('#confetti'),cc=cf.getContext('2d');let bits=[],cfRunning=false;
 const cfSize=()=>{cf.width=innerWidth;cf.height=innerHeight};cfSize();addEventListener('resize',cfSize);
 function burst(x,y,n=80){if(reduce)return;const cols=['#d9718b','#f4b6c2','#e9c46a','#c9a35c','#b8d8c6','#a9c9e8','#c9b2dd'];
+  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=3+Math.random()*7;bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,r:Math.random()*6,vr:(Math.random()-.5)*.3,w:5+Math.random()*6,h:3+Math.random()*4,col:cols[i%7],life:1,heart:Math.random()<.15})}
+  if(!cfRunning){cfRunning=true;requestAnimationFrame(cfLoop)}}
+function cfLoop(){cc.clearRect(0,0,cf.width,cf.height);
+  bits.forEach(b=>{b.vy+=.18;b.vx*=.99;b.x+=b.vx;b.y+=b.vy;b.r+=b.vr;b.life-=.007;cc.save();cc.globalAlpha=Math.max(0,b.life);cc.translate(b.x,b.y);cc.rotate(b.r);cc.fillStyle=b.col;

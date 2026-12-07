@@ -356,3 +356,9 @@ function burst(x,y,n=80){if(reduce)return;const cols=['#d9718b','#f4b6c2','#e9c4
   if(!cfRunning){cfRunning=true;requestAnimationFrame(cfLoop)}}
 function cfLoop(){cc.clearRect(0,0,cf.width,cf.height);
   bits.forEach(b=>{b.vy+=.18;b.vx*=.99;b.x+=b.vx;b.y+=b.vy;b.r+=b.vr;b.life-=.007;cc.save();cc.globalAlpha=Math.max(0,b.life);cc.translate(b.x,b.y);cc.rotate(b.r);cc.fillStyle=b.col;
+    if(b.heart){cc.font='14px serif';cc.fillText('♥',-5,5)}else cc.fillRect(-b.w/2,-b.h/2,b.w,b.h);cc.restore()});
+  bits=bits.filter(b=>b.life>0&&b.y<cf.height+40);if(bits.length)requestAnimationFrame(cfLoop);else{cfRunning=false;cc.clearRect(0,0,cf.width,cf.height)}}
+
+/* =============== INIT =============== */
+D.deco=D.deco||[];
+renderControls();update();renderProfile();renderBudget();renderTasks();renderCalc();renderPalettes();applyPalette();renderSaved();tickCountdown();
